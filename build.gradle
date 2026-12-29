@@ -34,6 +34,12 @@ sourceSets {
     }
 }
 
+// The project uses a plain JavaExec self-test (MomentumTest), not JUnit tests.
+// Keep Gradle 9's empty test-discovery check from failing the build.
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+}
+
 tasks.register('momentumTest', JavaExec) {
     dependsOn testClasses
     classpath = sourceSets.test.runtimeClasspath
